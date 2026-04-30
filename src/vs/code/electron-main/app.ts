@@ -1129,6 +1129,7 @@ export class CodeApplication extends Disposable {
 			backupMainService.initialize(),
 			workspacesManagementMainService.initialize()
 		]);
+		console.log("🚀 ~ initServices ~ mainInstantiationService:", this.mainInstantiationService)
 
 		return this.mainInstantiationService.createChild(services);
 	}

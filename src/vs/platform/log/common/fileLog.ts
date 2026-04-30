@@ -20,7 +20,7 @@ class FileLogger extends AbstractMessageLogger implements ILogger {
 	private backupIndex: number = 1;
 	private buffer: string = '';
 
-	constructor(
+constructor(
 		private readonly resource: URI,
 		level: LogLevel,
 		private readonly donotUseFormatters: boolean,

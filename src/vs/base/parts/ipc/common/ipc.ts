@@ -263,6 +263,8 @@ declare const Buffer: any;
 const hasBuffer = (typeof Buffer !== 'undefined');
 
 export function serialize(writer: IWriter, data: any): void {
+	console.log('serilize ', data, typeof data, hasBuffer, hasBuffer && Buffer.isBuffer(data), data instanceof VSBuffer, data instanceof VSBuffer)
+
 	if (typeof data === 'undefined') {
 		writer.write(BufferPresets.Undefined);
 	} else if (typeof data === 'string') {
@@ -291,10 +293,18 @@ export function serialize(writer: IWriter, data: any): void {
 		writer.write(BufferPresets.Uint);
 		writeInt32VQL(writer, data);
 	} else {
+		console.log('stringify ----')
 		const buffer = VSBuffer.fromString(JSON.stringify(data));
+
+		console.log('stringify buffer ', buffer)
+
 		writer.write(BufferPresets.Object);
+
 		writeInt32VQL(writer, buffer.byteLength);
 		writer.write(buffer);
+
+		console.log('writeer ', writer)
+
 	}
 }
 
@@ -389,6 +399,8 @@ export class ChannelServer<TContext = string> implements IChannelServer<TContext
 		const header = deserialize(reader);
 		const body = deserialize(reader);
 		const type = header[0] as RequestType;
+
+		console.log('on raw type ', type, header, body)
 
 		switch (type) {
 			case RequestType.Promise:

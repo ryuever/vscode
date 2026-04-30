@@ -37,6 +37,8 @@ export class DiskFileSystemProvider extends AbstractDiskFileSystemProvider imple
 		private readonly utilityProcessWorkerWorkbenchService: IUtilityProcessWorkerWorkbenchService,
 		logService: ILogService
 	) {
+
+		console.log('attempt to binding channel ----')
 		super(logService, { watcher: { forceUniversal: true /* send all requests to universal watcher process */ } });
 
 		this.registerListeners();

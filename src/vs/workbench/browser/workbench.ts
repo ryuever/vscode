@@ -186,6 +186,8 @@ export class Workbench extends Layout {
 	}
 
 	private initServices(serviceCollection: ServiceCollection): IInstantiationService {
+		console.log("🚀 ~ Workbench ~ initServices ~ serviceCollection:", serviceCollection)
+
 
 		// Layout Service
 		serviceCollection.set(IWorkbenchLayoutService, this);
